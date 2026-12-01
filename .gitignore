@@ -1,0 +1,25 @@
+# Python & IDE
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ipynb_checkpoints/
+.vscode/
+.idea/
+
+# Runtime outputs & logs
+logs/
+attack_results/
+results/
+results_*/
+
+# Large binary weights & datasets (keep only CelebA meta/*.txt splits)
+checkpoints/
+*.pt
+*.pth
+*.tar
+*.pkl
+*.zip
+datasets/celeba/img_align_celeba/
+datasets/facescrub/
+!datasets/celeba/meta/*.txt

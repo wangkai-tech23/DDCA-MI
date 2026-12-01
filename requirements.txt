@@ -1,0 +1,12 @@
+# Core PyTorch runtime (tested with PyTorch 2.12 nightly + CUDA 12.8 on RTX 5090, compatible with PyTorch 2.0+ CUDA 12.x)
+torch>=2.0.0
+torchvision>=0.15.0
+
+# Tensor & numerical utilities (Note: utils/tensor_io.py uses zero-NumPy pure-tensor paths to avoid ABI conflicts on PyTorch nightly)
+numpy>=1.24.0
+Pillow>=10.0.0
+scipy>=1.10.0
+PyYAML>=6.0
+tqdm>=4.65.0
+facenet-pytorch>=2.5.3
+pandas>=2.0.0

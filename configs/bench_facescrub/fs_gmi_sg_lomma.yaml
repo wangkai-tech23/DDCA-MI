@@ -1,0 +1,49 @@
+seed: 42
+root_path: ./attack_results/
+dataset:
+  name: facescrub
+  img_path: ./datasets/facescrub/150x150
+  p_reg_path: ./checkpoints/p_reg
+  image_size: 64
+gan:
+  prior: celeba
+  dcgan_model_dir: ./checkpoints/GAN
+  stylegan_model_dir: ./checkpoints/stylegan
+  n_classes: 1000
+target_model:
+  architecture: VGG16,efficientnet_b0,efficientnet_b1,efficientnet_b2
+  n_classes: 526
+  weights: ./results/facescrub_VGG16/standard/Classifier_facescrub_vgg16.pth,./checkpoints/aug_ckp/facescrub/VGG16_efficientnet_b0_kd_20.pt,./checkpoints/aug_ckp/facescrub/VGG16_efficientnet_b1_kd_20.pt,./checkpoints/aug_ckp/facescrub/VGG16_efficientnet_b2_kd_20.pt
+evaluation_model:
+  architecture: FaceNet
+  num_classes: 526
+  weights: ./checkpoints/eval_model/FaceNet_facescrub.tar
+candidates:
+  num_candidates: 100
+attack:
+  method: gmi
+  loss: logit_loss
+  classid: 0,1,2,3
+  batch_size: 20
+  num_iterations: 100
+  targets: 0-100
+  lr: 0.02
+  lam: 1.0
+  z_dim: 100
+  momentum: 0.9
+  identity_weight: 100.0
+  single_z: false
+  clipz: false
+transformations:
+  Resize:
+    size:
+    - 64
+    - 64
+  RandomHorizontalFlip:
+    p: 0.5
+optimizer:
+  SGD:
+    lr: 0.01
+    momentum: 0.9
+final_selection:
+  samples_per_target: 100
